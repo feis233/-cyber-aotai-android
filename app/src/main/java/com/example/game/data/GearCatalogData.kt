@@ -1,0 +1,256 @@
+package com.example.game.data
+
+import com.example.game.model.GearCategory
+import com.example.game.model.GearItem
+
+object GearCatalogData {
+    const val INITIAL_BUDGET = 20000
+    const val BASE_PACK_LIMIT_KG = 22.0f
+    const val UPGRADED_PACK_LIMIT_KG = 25.0f
+
+    val items: List<GearItem> = listOf(
+        // 宿营背负
+        GearItem(
+            id = "pack_65l",
+            name = "65L轻量化进阶背包",
+            category = GearCategory.SHELTER,
+            price = 2000,
+            weightKg = 1.40f,
+            description = "专业高海拔铝架背负系统，负重上限提升至25kg并降低重装疲劳。",
+            extraWeightAllowanceKg = 3.0f,
+            staminaSavingRatio = 0.08f,
+        ),
+        GearItem(
+            id = "alpine_tent",
+            name = "高山四季防风帐篷",
+            category = GearCategory.SHELTER,
+            price = 3200,
+            weightKg = 2.25f,
+            description = "双交叉铝杆防雪裙结构，抗十级阵风。高海拔暴风雪过夜保命核心。",
+            campWarmthBonus = 3.2f,
+            waterproofRating = 0.25f,
+        ),
+        GearItem(
+            id = "down_bag",
+            name = "-20℃鹅绒高山睡袋",
+            category = GearCategory.SHELTER,
+            price = 2800,
+            weightKg = 1.45f,
+            description = "900蓬拒水鹅绒，极限温标-20℃。没有它夜间扎营极易失温丧命。",
+            campWarmthBonus = 3.6f,
+        ),
+        GearItem(
+            id = "sleeping_pad",
+            name = "高R值铝箔防潮垫",
+            category = GearCategory.SHELTER,
+            price = 880,
+            weightKg = 0.55f,
+            description = "R值5.2隔绝冻土寒气，大幅提升扎营睡眠的体能与核心体温恢复。",
+            campWarmthBonus = 1.4f,
+        ),
+
+        // 防寒冲锋
+        GearItem(
+            id = "gtx_shell",
+            name = "GTX硬壳冲锋衣裤",
+            category = GearCategory.CLOTHING,
+            price = 3000,
+            weightKg = 0.90f,
+            description = "三层压胶防风防水外壳，大幅抵御冻雨浸湿与十级山脊风寒。",
+            thermalInsulation = 2.6f,
+            waterproofRating = 0.48f,
+        ),
+        GearItem(
+            id = "down_jacket",
+            name = "800蓬排骨羽绒服",
+            category = GearCategory.CLOTHING,
+            price = 2100,
+            weightKg = 0.48f,
+            description = "极轻高保暖中间层，休整与强风行进时锁住核心热量。",
+            thermalInsulation = 3.2f,
+        ),
+        GearItem(
+            id = "warm_gloves",
+            name = "防风保暖手套与面罩",
+            category = GearCategory.CLOTHING,
+            price = 520,
+            weightKg = 0.25f,
+            description = "攀爬石海防割伤并隔绝刺骨寒风，显著减缓手部与面部热量流失。",
+            thermalInsulation = 1.6f,
+            waterproofRating = 0.12f,
+        ),
+        GearItem(
+            id = "rain_poncho",
+            name = "轻量化高强度雨衣",
+            category = GearCategory.CLOTHING,
+            price = 260,
+            weightKg = 0.22f,
+            description = "连体罩住背包与身躯，冻雨夹雪天气防止衣物彻底湿透。",
+            waterproofRating = 0.35f,
+        ),
+
+        // 导航工具
+        GearItem(
+            id = "trekking_poles",
+            name = "碳纤维双登山杖",
+            category = GearCategory.TOOLS,
+            price = 880,
+            weightKg = 0.42f,
+            description = "赛博鳌太必备神器：降低行进体能消耗22%，大幅减少陡坡与石海滑坠概率。",
+            staminaSavingRatio = 0.22f,
+        ),
+        GearItem(
+            id = "handheld_gps",
+            name = "手持卫星GPS导航仪",
+            category = GearCategory.TOOLS,
+            price = 1680,
+            weightKg = 0.30f,
+            description = "北斗+GPS双频轨迹定位，大雾白化与九重石海中防止迷路与理智崩盘。",
+        ),
+        GearItem(
+            id = "headlamp",
+            name = "强光防水头灯+电池",
+            category = GearCategory.TOOLS,
+            price = 380,
+            weightKg = 0.18f,
+            description = "夜行、浓雾探路与营地照明保障，降低入夜后的SAN值下跌与摔伤风险。",
+        ),
+        GearItem(
+            id = "alpine_stove",
+            name = "高山稳压炉头+气罐",
+            category = GearCategory.TOOLS,
+            price = 620,
+            weightKg = 0.85f,
+            description = "零下环境稳定点火：扎营时可融雪烧热水、烘干潮湿衣物，极速拉回体温。",
+            campWarmthBonus = 1.6f,
+        ),
+        GearItem(
+            id = "water_filter",
+            name = "户外中空纤维净水器",
+            category = GearCategory.TOOLS,
+            price = 320,
+            weightKg = 0.12f,
+            description = "过滤高山溪涧生水，避免因饮用不洁冷水导致肠胃不适与脱水。",
+        ),
+
+        // 高能补给 (可叠加消耗品)
+        GearItem(
+            id = "ration_biscuit",
+            name = "高能压缩饼干",
+            category = GearCategory.SUPPLIES,
+            price = 45,
+            weightKg = 0.25f,
+            description = "耐储存高热量主食（饱腹+34，体能+8）。提示：南天门救人需留足5份！",
+            isConsumable = true,
+            maxQuantity = 16,
+            hungerRestore = 34f,
+            staminaRestore = 8f,
+        ),
+        GearItem(
+            id = "dark_chocolate",
+            name = "72%黑巧克力/能量胶",
+            category = GearCategory.SUPPLIES,
+            price = 35,
+            weightKg = 0.12f,
+            description = "极轻瞬时补能（饱腹+18，体能+20，理智+6），爬升火烧坡与金字塔利器。",
+            isConsumable = true,
+            maxQuantity = 15,
+            hungerRestore = 18f,
+            staminaRestore = 20f,
+            sanityRestore = 6f,
+        ),
+        GearItem(
+            id = "hot_meal",
+            name = "自热高山能量餐",
+            category = GearCategory.SUPPLIES,
+            price = 65,
+            weightKg = 0.45f,
+            description = "热腾腾的高热量主餐（饱腹+50，体温+1.2℃，理智+10），重量稍大但极其解乏。",
+            isConsumable = true,
+            maxQuantity = 8,
+            hungerRestore = 50f,
+            bodyTempRestore = 1.2f,
+            sanityRestore = 10f,
+        ),
+        GearItem(
+            id = "heat_patch",
+            name = "高能应急暖身贴",
+            category = GearCategory.SUPPLIES,
+            price = 25,
+            weightKg = 0.08f,
+            description = "体温跌破33.5℃/31.5℃时的救命神器！瞬间核心回温+2.3℃，烘干湿气-15%。",
+            isConsumable = true,
+            maxQuantity = 12,
+            bodyTempRestore = 2.3f,
+            wetnessReduce = 15f,
+        ),
+        GearItem(
+            id = "medkit",
+            name = "野外创伤医疗包",
+            category = GearCategory.SUPPLIES,
+            price = 280,
+            weightKg = 0.35f,
+            description = "含弹性绷带、止痛药与冻伤膏。治愈脚踝扭伤与外伤，恢复体能+18。",
+            isConsumable = true,
+            maxQuantity = 4,
+            staminaRestore = 18f,
+            curesInjury = true,
+        ),
+        GearItem(
+            id = "oxygen_can",
+            name = "便携高原氧气瓶",
+            category = GearCategory.SUPPLIES,
+            price = 95,
+            weightKg = 0.28f,
+            description = "3400米以上高反克星：立即解除高原反应，恢复理智+16与体能+14。",
+            isConsumable = true,
+            maxQuantity = 6,
+            staminaRestore = 14f,
+            sanityRestore = 16f,
+            curesAltitudeSickness = true,
+        ),
+        GearItem(
+            id = "electrolyte_tea",
+            name = "电解质盐丸与热姜茶",
+            category = GearCategory.SUPPLIES,
+            price = 40,
+            weightKg = 0.10f,
+            description = "驱寒防抽筋（体温+0.9℃，体能+16，理智+5），轻装高性价比补给。",
+            isConsumable = true,
+            maxQuantity = 10,
+            bodyTempRestore = 0.9f,
+            staminaRestore = 16f,
+            sanityRestore = 5f,
+        ),
+    )
+
+    private val itemMap: Map<String, GearItem> = items.associateBy { it.id }
+
+    fun byId(id: String): GearItem? = itemMap[id]
+
+    /**
+     * Balanced, proven CyberHiking loadout (¥19,890 / ¥20,000, 13.58kg / 25.0kg,
+     * including GPS and 8 rations so the player can also save Yuanshan at 南天门垭口!)
+     */
+    val recommendedLoadout: Map<String, Int> = mapOf(
+        "pack_65l" to 1,
+        "alpine_tent" to 1,
+        "down_bag" to 1,
+        "sleeping_pad" to 1,
+        "gtx_shell" to 1,
+        "down_jacket" to 1,
+        "warm_gloves" to 1,
+        "rain_poncho" to 1,
+        "trekking_poles" to 1,
+        "handheld_gps" to 1,
+        "headlamp" to 1,
+        "alpine_stove" to 1,
+        "water_filter" to 1,
+        "ration_biscuit" to 8,
+        "dark_chocolate" to 5,
+        "heat_patch" to 5,
+        "medkit" to 1,
+        "oxygen_can" to 2,
+        "electrolyte_tea" to 3,
+    )
+}
